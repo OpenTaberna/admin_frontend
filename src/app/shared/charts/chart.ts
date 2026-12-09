@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, ViewChild, effect, input } from '@angular/core';
+import { Component, ElementRef, OnDestroy, effect, input, viewChild } from '@angular/core';
 import {
   BarController,
   BarElement,
@@ -62,15 +62,14 @@ export class ChartComponent implements OnDestroy {
   /** Charts are images to a screen reader; the summary table carries the data. */
   readonly label = input('Chart');
 
-  @ViewChild('canvas') private canvasRef?: ElementRef<HTMLCanvasElement>;
+  private readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
 
   private chart?: Chart;
 
   constructor() {
     effect(() => {
       const config = this.config();
-      // Read after config so the effect re-runs when the canvas first appears.
-      const canvas = this.canvasRef?.nativeElement;
+      const canvas = this.canvasRef()?.nativeElement;
       if (!canvas) {
         return;
       }
