@@ -1,30 +1,25 @@
 <div class="flex flex-col gap-6">
-  <!-- Period selector -->
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <div>
-      <h1 class="text-lg font-semibold text-ink">Analytics</h1>
-      <p class="mt-0.5 text-xs text-ink-muted">
-        Computed over the whole order history, not a sample.
-      </p>
-    </div>
-
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Reporting period">
-      @for (range of ranges; track range.days) {
-        <button
-          type="button"
-          (click)="selectRange(range.days)"
-          [attr.aria-pressed]="selectedDays() === range.days"
-          class="rounded-[var(--radius-control)] border px-3 py-1.5 text-xs font-medium transition-colors"
-          [class]="
-            selectedDays() === range.days
-              ? 'border-brand-600 bg-brand-50 text-brand-700'
-              : 'border-line bg-surface text-ink-muted hover:text-ink'
-          "
-        >
-          {{ range.label }}
-        </button>
-      }
-    </div>
+  <h1 class="sr-only">Analytics</h1>
+  <div
+    class="flex flex-wrap items-center justify-end gap-1.5"
+    role="group"
+    aria-label="Reporting period"
+  >
+    @for (range of ranges; track range.days) {
+      <button
+        type="button"
+        (click)="selectRange(range.days)"
+        [attr.aria-pressed]="selectedDays() === range.days"
+        class="rounded-[var(--radius-control)] border px-3 py-1.5 text-xs font-medium transition-colors"
+        [class]="
+          selectedDays() === range.days
+            ? 'border-brand-600 bg-brand-50 text-brand-700'
+            : 'border-line bg-surface text-ink-muted hover:text-ink'
+        "
+      >
+        {{ range.label }}
+      </button>
+    }
   </div>
 
   @if (partial()) {
